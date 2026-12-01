@@ -616,3 +616,64 @@ seat_numbers = [1, 2, 3, 4, 5]
 # print(f"Morning Trains: {[t['name']for t in morning_trains]}")
 
 # print(morning_trains)
+
+# Exception Handling
+
+import os
+
+def safe_file_read(filename):
+    try:
+        with open(filename,'r') as file:
+            return file.read()
+    except FileNotFoundError:
+        print(f"Error: File'{filename}' not found!")
+        return None
+    except PermissionError:
+        print(f"Error: No permission to read {filename}")
+        return None
+    except Exception as e:
+        print(f"Error: Error reading file {e}")
+        return None
+
+def safe_file_write(filename,content):
+    try:
+        
+
+        with open(filename,'w') as file:
+            file.write(content)
+        print(f"Successfully wrote to {filename}")
+        return True
+    except PermissionError:
+        print(f"No permission to write{filename}")
+        return False
+    except Exception as e:
+        print(f"Error: Error writing file {e}")
+        return False
+
+def backup_file(filename):
+    try:
+        if filename:
+            backup_name = f"{filename}.backup."
+            with open(filename,'r') as original:
+                content = original.read()
+            with open(backup_name,'w'):
+                backup_name.write(content)
+            print(f"Backup Created: {backup_name}")
+            return True
+        else:
+            print(f"File: '{filename}' do not exists!")
+    except Exception as e:
+        print(f"Error: Error creating backup {e}")
+        return False
+
+print("== Safe File Operations==")
+
+content = safe_file_read("example.txt")
+
+safe_file_write("data.txt","Sample booking data")
+
+backup_file("data.txt")
+content = safe_file_read("data.txt")
+
+if content:
+    print(f"File Content: {content}")
